@@ -28,19 +28,21 @@ The bundled `temporal-awareness` skill teaches the agent how to use the signals 
 
 ## Install
 
-```bash
-# In Claude Code:
+In Claude Code:
+
+```
 /plugin marketplace add Evanyuan-builder/temporal-core
 /plugin install temporal-core@temporal-core
 ```
 
-Or clone and link manually:
+Or clone manually:
 
 ```bash
-git clone https://github.com/Evanyuan-builder/temporal-core ~/.claude/plugins/temporal-core
+git clone https://github.com/Evanyuan-builder/temporal-core \
+  ~/.claude/plugins/temporal-core
 ```
 
-**Requires** `jq` on PATH (universal on dev machines; if missing, hooks gracefully no-op).
+**Requires** `jq` on PATH (`brew install jq` on macOS). If missing, hooks gracefully no-op rather than break your session.
 
 ## How it works
 

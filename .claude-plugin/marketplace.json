@@ -1,0 +1,22 @@
+{
+  "name": "temporal-core",
+  "description": "Research-backed temporal awareness for Claude Code agents.",
+  "owner": {
+    "name": "Li Xiaohan (Evan Yuan)",
+    "url": "https://github.com/Evanyuan-builder"
+  },
+  "metadata": {
+    "version": "0.1.0",
+    "license": "Apache-2.0"
+  },
+  "plugins": [
+    {
+      "name": "temporal-core",
+      "source": ".",
+      "description": "Make Claude Code agents feel time pass via lightweight elapsed-time hooks + skill.",
+      "version": "0.1.0",
+      "category": "agent-infrastructure",
+      "tags": ["temporal", "time-awareness", "hooks", "skill"]
+    }
+  ]
+}
