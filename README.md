@@ -1,30 +1,19 @@
 # temporal-core
 
-> **Make Claude Code agents feel time pass.**
-> Research-backed temporal awareness via lightweight hooks + skill — 0 dependencies, 0 config, 5-second install.
+> **Claude Code agents lose track of time. This plugin fixes it in 5 seconds.**
+>
+> Aher et al. (2026) found that surfacing elapsed time **6× boosted LLM agent deadline performance** — without changing the underlying model. `temporal-core` is the minimal Claude Code implementation. Your session sees fragments like:
+>
+> ```
+> [temporal-core] session elapsed: 12m 34s
+> [temporal-core] since last action: 47s
+> ```
+>
+> 3 hooks. 0 dependencies. 0 config. Apache-2.0.
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-v0.1%20probe-orange.svg)]()
 [![Skill Standard](https://img.shields.io/badge/SKILL.md-compliant-green.svg)](https://agentskills.io)
-
-## Why this exists
-
-LLM agents systematically fail under real-time deadlines because they do not natively represent elapsed time. **Aher et al. (2026)**, *Real-Time Deadlines Reveal Temporal Awareness Failures in LLM Strategic Dialogues*, found that explicitly surfacing remaining time boosted negotiation acceptance odds **6×** — without changing the underlying model.
-
-`temporal-core` is the minimal implementation of that idea for Claude Code: three small hooks inject elapsed-time signals into the agent's context, and a skill teaches the agent how to reason with them.
-
-## What you get
-
-When installed, your Claude Code session sees fragments like this in context:
-
-```
-[temporal-core] session elapsed: 12m 34s
-[temporal-core] since last action: 47s
-```
-
-That's it. No new tools. No config. No daemon. The agent now has a wristwatch.
-
-The bundled `temporal-awareness` skill teaches the agent how to use the signals — pacing decisions, deadline-aware prioritization, recency reasoning, honest "how long did this take" answers.
 
 ## Install
 
@@ -43,6 +32,12 @@ git clone https://github.com/Evanyuan-builder/temporal-core \
 ```
 
 **Requires** `jq` on PATH (`brew install jq` on macOS). If missing, hooks gracefully no-op rather than break your session.
+
+## Why it matters
+
+LLM agents systematically fail under real-time deadlines because they do not natively represent elapsed time. **Aher et al. (2026)**, *Real-Time Deadlines Reveal Temporal Awareness Failures in LLM Strategic Dialogues*, found that explicitly surfacing remaining time boosted negotiation acceptance odds **6×** — without changing the underlying model.
+
+`temporal-core` is the minimal implementation of that idea for Claude Code: three small hooks inject elapsed-time signals into the agent's context, and a bundled `temporal-awareness` skill teaches the agent how to reason with them — pacing decisions, deadline-aware prioritization, recency reasoning, honest "how long did this take" answers.
 
 ## How it works
 
